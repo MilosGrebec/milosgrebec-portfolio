@@ -3,3 +3,6 @@ dist/
 *.local
 .DS_Store
 .openai/*-local.json
+.dev.vars*
+.env
+.env.*

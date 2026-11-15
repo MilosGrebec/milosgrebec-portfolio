@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import portrait from './assets/milos-grebec.webp'
 import angelus from './assets/angelus.webp'
+import { useCvAnalytics } from './cvAnalytics'
 
 const email = 'grebecmilos0@gmail.com'
 const github = 'https://github.com/MilosGrebec'
@@ -134,7 +135,7 @@ function Work() {
   )
 }
 
-function About() {
+function About({ onCvClick }) {
   return (
     <section id="about" className="section shell about" aria-labelledby="about-title">
       <div className="section-heading">
@@ -145,7 +146,7 @@ function About() {
         <div className="about-copy">
           <p>I’m a freelance developer from Serbia working across React/Laravel applications and Solidity-based integrations. My commercial work with IQOSYS included product features, smart contracts, security improvements, testing and deployment support.</p>
           <p>I study Applied Software Engineering at the Faculty of Technical Sciences, University of Novi Sad.</p>
-          <a className="text-link" href={cv} download>Download CV <Arrow direction="down" /></a>
+          <a className="text-link" href={cv} download onClick={event => onCvClick(event, 'about')}>Download CV <Arrow direction="down" /></a>
         </div>
         <dl className="skills">
           <div><dt className="mono">Frontend</dt><dd>React, TypeScript, JavaScript</dd></div>
@@ -236,6 +237,8 @@ function ThemeToggle() {
 }
 
 export default function App() {
+  const onCvClick = useCvAnalytics()
+
   return (
     <>
       <a className="skip-link" href="#main">Skip to content</a>
@@ -247,13 +250,13 @@ export default function App() {
           <a href="#contact">Contact</a>
         </nav>
         <div className="header-actions">
-          <a className="header-cv mono" href={cv} download>CV <Arrow direction="down" /></a>
+          <a className="header-cv mono" href={cv} download onClick={event => onCvClick(event, 'header')}>CV <Arrow direction="down" /></a>
           <ThemeToggle />
         </div>
       </header>
 
       <main id="main" tabIndex={-1}>
-        <section className="hero shell" aria-labelledby="hero-title">
+        <section id="intro" className="hero shell" aria-labelledby="hero-title">
           <div className="hero-copy">
             <p className="hero-kicker mono"><span className="status-dot" /> Available for freelance projects</p>
             <h1 id="hero-title">Miloš<br />Grebec<span>.</span></h1>
@@ -279,7 +282,7 @@ export default function App() {
           </div>
         </div>
         <Work />
-        <About />
+        <About onCvClick={onCvClick} />
         <Contact />
       </main>
 
@@ -287,6 +290,7 @@ export default function App() {
         <div className="shell footer-inner">
           <span>© 2026 Miloš Grebec</span>
           <a className="mono" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+          <small className="cv-privacy">CV link clicks may send me approximate location, visit source, visible time, sections in view, and browser and device categories via Cloudflare and Resend. Global Privacy Control and Do Not Track are respected.</small>
         </div>
       </footer>
     </>

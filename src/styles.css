@@ -183,6 +183,7 @@ img { display: block; max-width: 100%; }
 .contact-socials a { display: inline-flex; align-items: center; gap: 5px; min-height: 42px; font-size: 14px; font-weight: 730; }
 .contact-socials a:hover { text-decoration: underline; text-underline-offset: 5px; }
 .footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 20px; align-items: center; min-height: 63px; padding-block: 12px; color: var(--muted); font-size: 12px; }
+.cv-privacy { flex-basis: 100%; font-size: inherit; }
 .footer-inner a:hover { color: var(--blue); }
 
 @media (max-width: 1000px) {

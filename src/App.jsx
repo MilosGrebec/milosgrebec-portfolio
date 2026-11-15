@@ -37,7 +37,6 @@ function Stack({ technologies }) {
 function PlatformDiagram() {
   return (
     <figure className="project-art platform-art">
-      <figcaption className="art-caption mono"><span>FIG. 01</span><span>Areas of contribution</span></figcaption>
       <div className="capability-grid" role="list" aria-label="Work areas on the IQOSYS project">
         <div className="capability-card" role="listitem">
           <span className="capability-number mono">01 / PRODUCT</span>
@@ -62,7 +61,6 @@ function PlatformDiagram() {
 function AngelusDiagram() {
   return (
     <figure className="project-art angelus-art">
-      <figcaption className="art-caption mono"><span>FIG. 02</span><span>Object detection workflow</span></figcaption>
       <div className="angelus-visual">
         <img src={angelus} alt="Original Angelus logo" width="440" height="351" loading="lazy" />
       </div>

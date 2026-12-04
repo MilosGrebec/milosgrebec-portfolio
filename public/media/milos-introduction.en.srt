@@ -1,0 +1,102 @@
+1
+00:00:00,000 --> 00:00:03,650
+Hi, I'm Miloš Grebec,
+a software developer from Serbia.
+
+2
+00:00:04,100 --> 00:00:05,850
+If you're interested in working with me,
+
+3
+00:00:05,980 --> 00:00:07,750
+here's how I usually approach a project.
+
+4
+00:00:08,680 --> 00:00:12,500
+First, we start with a conversation
+about your project and your needs.
+
+5
+00:00:12,900 --> 00:00:14,650
+Is it a feature that needs to be added,
+
+6
+00:00:14,840 --> 00:00:17,500
+or a project that needs to be built
+from scratch,
+
+7
+00:00:17,800 --> 00:00:21,150
+or rather, is it a mess
+that needs to be fixed?
+
+8
+00:00:22,880 --> 00:00:25,650
+After I review it, I'll tell you—
+
+9
+00:00:26,220 --> 00:00:29,200
+rather, I'll explain how
+I would approach the project,
+
+10
+00:00:29,200 --> 00:00:34,750
+along with the estimated
+timeline and cost.
+
+11
+00:00:36,340 --> 00:00:39,000
+Usually, if it's a smaller task,
+
+12
+00:00:39,600 --> 00:00:43,350
+I can give you an estimate
+during our conversation.
+
+13
+00:00:44,060 --> 00:00:47,600
+Otherwise, I'll let you know
+when to expect a proposal,
+
+14
+00:00:47,780 --> 00:00:49,500
+usually in a day or two.
+
+15
+00:00:49,880 --> 00:00:52,450
+It depends on the size of your project.
+
+16
+00:00:53,860 --> 00:00:56,400
+Once we agree on the scope,
+I start building.
+
+17
+00:00:57,300 --> 00:01:01,500
+Along the way, I'll share progress
+and let you know
+
+18
+00:01:01,800 --> 00:01:05,600
+when you can review and try it,
+
+19
+00:01:06,300 --> 00:01:12,350
+and we can see if anything
+needs to be fixed.
+
+20
+00:01:13,200 --> 00:01:15,400
+And pretty much that's it.
+
+21
+00:01:15,540 --> 00:01:17,950
+If you're interested in working with me,
+
+22
+00:01:18,160 --> 00:01:20,250
+feel free to reach out.
+
+23
+00:01:21,280 --> 00:01:22,000
+Goodbye.

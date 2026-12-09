@@ -9,6 +9,28 @@ const sources = new Map([
   ['internal', 'Internal navigation'],
   ['other-website', 'Other website'],
 ])
+const projects = new Map([
+  ['iqosys', { name: 'IQOSYS', links: ['https://iqosys.com'] }],
+  ['bible-quotes', { name: 'Bible Quotes', links: ['https://github.com/MilosGrebec/Bible-Quotes'] }],
+  ['g-stake', { name: 'G Stake', links: ['https://github.com/MilosGrebec/defi-staking', 'https://github.com/MilosGrebec/defi-staking-web'] }],
+  ['crimson', { name: 'CRIMSON', links: ['https://github.com/MilosGrebec/CRIMSON'] }],
+  ['angelus', { name: 'Angelus 2.0', links: ['https://github.com/MilosGrebec/Angelus2.0'] }],
+])
+const actions = new Map([
+  ['visit', { description: 'Someone opened your portfolio.', subject: 'New visit' }],
+  ['video-play', { description: 'Someone started playing your introduction video.', subject: 'Introduction video started' }],
+  ['project-select', { description: 'Someone selected a project on your portfolio.', subject: 'Project selected' }],
+  ['project-link', { description: 'Someone opened a project link from your portfolio.', subject: 'Project link opened' }],
+])
+
+function validAction(event) {
+  const action = event.action === undefined ? 'visit' : event.action
+  if (!actions.has(action)) return false
+  if (action === 'visit' || action === 'video-play') return event.projectId === undefined && event.destination === undefined
+  if (!projects.has(event.projectId)) return false
+  if (action === 'project-select') return event.destination === undefined
+  return projects.get(event.projectId).links.includes(event.destination)
+}
 
 function empty(status, headers = {}) {
   return new Response(null, { status, headers: { 'Cache-Control': 'no-store', ...headers } })
@@ -91,15 +113,21 @@ export async function onRequest({ request, env }) {
     !/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i.test(event.id) ||
     !sources.has(event.source) ||
     !validHostname(event.referrerHost) ||
-    Object.keys(event).some(key => !['id', 'source', 'referrerHost'].includes(key))
+    !validAction(event) ||
+    Object.keys(event).some(key => !['id', 'source', 'referrerHost', 'action', 'projectId', 'destination'].includes(key))
   ) return empty(400)
 
+  const action = event.action === undefined ? 'visit' : event.action
+  const actionDetails = actions.get(action)
+  const project = projects.get(event.projectId)
   const location = [request.cf?.city, request.cf?.country].filter(Boolean).join(', ') || 'Unavailable'
   const time = new Intl.DateTimeFormat('en-GB', {
     dateStyle: 'medium', timeStyle: 'medium', timeZone: 'Europe/Belgrade',
   }).format(new Date())
   const text = [
-    'Someone opened your portfolio.',
+    actionDetails.description,
+    ...(project ? ['Project: ' + project.name] : []),
+    ...(event.destination ? ['Destination: ' + event.destination] : []),
     '',
     'Time (Belgrade): ' + time,
     'Approximate location: ' + location,
@@ -108,7 +136,7 @@ export async function onRequest({ request, env }) {
     'Device: ' + device(agent),
     'Browser: ' + browser(agent),
     '',
-    'One alert per page opening; refreshing the page can trigger another alert.',
+    ...(action === 'visit' ? ['One alert per page opening; refreshing the page can trigger another alert.'] : []),
     'Location is approximate. Source information is reported by the browser and may be missing or inaccurate.',
   ].join('\n')
 
@@ -118,9 +146,9 @@ export async function onRequest({ request, env }) {
       headers: {
         Authorization: 'Bearer ' + env.RESEND_API_KEY,
         'Content-Type': 'application/json',
-        'Idempotency-Key': 'portfolio-visit/' + event.id,
+        'Idempotency-Key': 'portfolio-' + action + '/' + event.id,
       },
-      body: JSON.stringify({ from: env.CV_ALERT_FROM, to: [env.CV_ALERT_TO], subject: 'Portfolio | New visit', text }),
+      body: JSON.stringify({ from: env.CV_ALERT_FROM, to: [env.CV_ALERT_TO], subject: 'Portfolio | ' + actionDetails.subject + (project ? ' | ' + project.name : ''), text }),
       signal: AbortSignal.timeout(5000),
     })
     await response.body?.cancel()

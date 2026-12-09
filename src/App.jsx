@@ -5,6 +5,7 @@ import angelusModel from './assets/angelus-model.webp'
 import crimsonDesktop from './assets/crimson-desktop.webp'
 import { useCvAnalytics } from './cvAnalytics'
 import { useVisitNotification } from './visitNotifications'
+import { notifyInteraction } from './interactionNotifications'
 
 const email = 'grebecmilos0@gmail.com'
 const github = 'https://github.com/MilosGrebec'
@@ -106,7 +107,7 @@ function Work() {
       <div className="work-layout">
         <nav className="project-index" aria-label="Choose a project">
           {projects.map(item => (
-            <button type="button" key={item.id} aria-pressed={item.id === selectedProject} aria-controls="project-content" onClick={() => setSelectedProject(item.id)}>
+            <button type="button" key={item.id} aria-pressed={item.id === selectedProject} aria-controls="project-content" onClick={event => { setSelectedProject(item.id); notifyInteraction(event, 'project-select', item.id) }}>
               <span className="project-name">{item.name}</span>
               <span className="project-type">{item.type}</span>
             </button>
@@ -145,7 +146,7 @@ function Work() {
             )}
             <div className="project-actions">
               <div className="project-source-links">
-                {project.links.map(link => <a className="text-link" key={link.href} href={link.href} target="_blank" rel="noopener noreferrer">{link.label}</a>)}
+                {project.links.map(link => <a className="text-link" key={link.href} href={link.href} target="_blank" rel="noopener noreferrer" onClick={event => notifyInteraction(event, 'project-link', project.id, link.href)} onAuxClick={event => notifyInteraction(event, 'project-link', project.id, link.href)}>{link.label}</a>)}
               </div>
               {project.id === 'iqosys' && (
                 <details className="project-details">
@@ -167,7 +168,7 @@ function About({ onCvClick }) {
     <section id="about" className="about section shell" aria-labelledby="about-title">
       <div className="section-heading"><h2 id="about-title">Behind the work<span>.</span></h2></div>
       <figure className="introduction-video">
-        <video controls playsInline preload="none" poster="/media/milos-introduction-poster.webp" width="1280" height="720" aria-label="Miloš Grebec: introduction and how I work">
+        <video controls playsInline preload="none" poster="/media/milos-introduction-poster.webp" width="1280" height="720" aria-label="Miloš Grebec: introduction and how I work" onPlaying={event => notifyInteraction(event, 'video-play')}>
           <source src="/media/milos-introduction.mp4" type="video/mp4" />
           <track kind="captions" src="/media/milos-introduction.en.vtt" srcLang="en" label="English" default />
           Your browser does not support embedded video. <a href="/media/milos-introduction.mp4">Download the introduction video.</a>
@@ -305,7 +306,7 @@ export default function App() {
         <div className="footer-line"><span>© {new Date().getFullYear()} Miloš Grebec</span><a href="#top">Back to top</a></div>
         <details className="privacy-note">
           <summary>Visit and CV download privacy</summary>
-          <p>When this page is opened, I may receive an email with the time, approximate city and country, referral source and referring website hostname, and browser and device categories. CV link clicks may also include visible time and sections in view. I use these notifications to understand interest in my work and how visitors find this portfolio.</p>
+          <p>When this page is opened, a project is selected, a project link is opened, or the introduction video starts playing, I may receive an email with the action, time, approximate city and country, referral source and referring website hostname, and browser and device categories. CV link clicks may also include visible time and sections in view. I use these notifications to understand interest in my work and how visitors find this portfolio.</p>
           <p>Cloudflare processes the connection and estimates location; Resend delivers notifications to my private inbox. The notifications do not include raw IP addresses, full referrer URLs or raw user-agent strings. This feature adds no cookies, browser storage or persistent visitor identifiers. Global Privacy Control and Do Not Track disable notifications. For privacy questions, contact <a href={'mailto:' + email}>{email}</a>.</p>
         </details>
       </footer>

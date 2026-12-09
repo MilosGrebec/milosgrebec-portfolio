@@ -42,18 +42,28 @@ For campaign attribution use `?utm_source=linkedin`, `upwork`, `github`, `google
 
 ## Visit notifications
 
-The portfolio also posts to `/api/visit` once when each production page first becomes visible. It uses the same `RESEND_API_KEY`, `CV_ALERT_FROM`, `CV_ALERT_TO` and optional `CV_ALERT_ORIGIN` settings as CV notifications. No new service or environment variable is required. Set `VISIT_ALERT_ENABLED=false` in Cloudflare and redeploy to disable visit emails while keeping CV notifications.
+The portfolio also posts to `/api/visit` once when each production page first becomes visible. It uses the same `RESEND_API_KEY`, `CV_ALERT_FROM`, `CV_ALERT_TO` and optional `CV_ALERT_ORIGIN` settings as CV notifications. No new service or environment variable is required. Set `VISIT_ALERT_ENABLED=false` in Cloudflare and redeploy to disable visit and interaction emails while keeping CV notifications.
 
 The message includes the time in Europe/Belgrade, Cloudflare's approximate city/country, the source category, the referring hostname when provided, and browser/device categories. Full referrer paths and query strings, raw IP addresses and raw user-agent strings are not emailed. Referrer hostnames that are literal IP addresses are omitted. For a tagged link such as `https://milosgrebec.com/?utm_source=linkedin`, the category is LinkedIn even if the referring hostname is unavailable. Unknown or privacy-filtered referrals appear as direct/unavailable or another website. Location, referrers and UTM tags are approximate/unverified signals, not a visitor's identity.
 
 This feature uses no cookies, localStorage or sessionStorage. The event UUID exists only for the page opening and Resend deduplication. Switching sections or returning to the visible tab does not trigger another email. A full reload or a new tab is a new opening and can send another email. Global Privacy Control and Do Not Track suppress notifications on both client and server. Recognized bot/preview user agents and Cloudflare-verified bots are ignored where those signals are available; this is not complete bot detection. Direct PDF visits and visitors without JavaScript do not trigger this endpoint. Network failures, blocking tools, privacy preferences and rate limits can prevent an email, so this is not an exact visitor count.
 
-The footer disclosure describes both visit and CV notifications. Emails are delivered to the configured private inbox; mailbox retention and handling privacy requests remain the site owner's responsibility.
+The existing footer disclosure describes visits, project interactions, video playback and CV notifications. Emails are delivered to the configured private inbox; mailbox retention and handling privacy requests remain the site owner's responsibility.
 
 Test on the deployed production domain: open the site and inspect the POST to `/api/visit`. `204` means accepted or intentionally suppressed, `400` means invalid event data, `403` means origin mismatch, `503` means missing email settings and `502` means a Resend failure. `npm run dev` never sends visit notifications; Vite alone does not serve Pages Functions.
 
 Run the notification handler checks with `node --test tests/visit-notifications.test.js`.
 
-## IQOSYS project note
+## Project and video notifications
 
-The public project description identifies IQOSYS SAS with the client’s permission and covers only high-level responsibilities. Private code, internal architecture and operational details are intentionally excluded.
+The same `/api/visit` endpoint accepts three additional actions, each with its own email subject:
+
+- `video-play`: the introduction video first starts actual playback. The `playing` event is used, so clicking a control without playback does not count. Pausing, resuming, seeking and buffering do not send additional video emails for the same page opening.
+- `project-select`: a visitor clicks a project button, including an already-selected project. The default IQOSYS selection on page load is not reported as a project interaction.
+- `project-link`: a visitor opens a project's source or external site link. The email names the project and exact allowed destination, including which G Stake repository was opened. Standard clicks, Ctrl/Cmd-clicks and middle-clicks are supported without delaying navigation.
+
+The client ignores untrusted synthetic events, hidden-page events and repeated identical actions within three seconds. The same production-only, DNT/GPC and recognized-bot rules apply. No play/pause, seek, watch-duration, screenshot or scroll tracking is added. These are action notifications, not proof of a visitor's identity or intent.
+
+The server accepts only known action/project/destination combinations. When a project or link is changed in `src/App.jsx`, update the allowlist in `functions/api/visit.js` as well. Keep the existing `/api/visit` WAF rule enabled; rapid browsing can reach a restrictive rate limit and suppress some notifications. No new endpoint or secret is required. Build/dev-only previews do not send interaction emails.
+
+Run all notification checks with `node --test tests/*.test.js`. These tests mock the email API and send no real mail. After deploying, check the first video playback, project selection and both G Stake source links on the canonical production domain. A `204` means accepted or intentionally suppressed, not confirmed inbox delivery.

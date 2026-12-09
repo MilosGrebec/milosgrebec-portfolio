@@ -10,12 +10,17 @@ const sources = {
   email: [],
 }
 
-function getSource() {
+export function getSource() {
   const campaign = new URLSearchParams(window.location.search).get('utm_source')?.toLowerCase()
   if (Object.hasOwn(sources, campaign)) return campaign
   if (!document.referrer) return 'direct-or-unknown'
 
-  const hostname = new URL(document.referrer).hostname
+  let hostname
+  try {
+    hostname = new URL(document.referrer).hostname
+  } catch {
+    return 'direct-or-unknown'
+  }
   if (hostname === window.location.hostname) return 'internal'
 
   const match = Object.entries(sources).find(([, domains]) =>

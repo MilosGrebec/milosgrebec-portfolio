@@ -4,6 +4,7 @@ import angelusApplication from './assets/angelus-application.webp'
 import angelusModel from './assets/angelus-model.webp'
 import crimsonDesktop from './assets/crimson-desktop.webp'
 import { useCvAnalytics } from './cvAnalytics'
+import { useVisitNotification } from './visitNotifications'
 
 const email = 'grebecmilos0@gmail.com'
 const github = 'https://github.com/MilosGrebec'
@@ -268,6 +269,7 @@ function ThemeToggle() {
 
 export default function App() {
   const onCvClick = useCvAnalytics()
+  useVisitNotification()
 
   return (
     <>
@@ -302,8 +304,9 @@ export default function App() {
       <footer className="site-footer shell">
         <div className="footer-line"><span>© {new Date().getFullYear()} Miloš Grebec</span><a href="#top">Back to top</a></div>
         <details className="privacy-note">
-          <summary>CV download privacy</summary>
-          <p>CV link clicks may send me approximate location, visit source, visible time, sections in view, and browser and device categories via Cloudflare and Resend. Global Privacy Control and Do Not Track are respected.</p>
+          <summary>Visit and CV download privacy</summary>
+          <p>When this page is opened, I may receive an email with the time, approximate city and country, referral source and referring website hostname, and browser and device categories. CV link clicks may also include visible time and sections in view. I use these notifications to understand interest in my work and how visitors find this portfolio.</p>
+          <p>Cloudflare processes the connection and estimates location; Resend delivers notifications to my private inbox. The notifications do not include raw IP addresses, full referrer URLs or raw user-agent strings. This feature adds no cookies, browser storage or persistent visitor identifiers. Global Privacy Control and Do Not Track disable notifications. For privacy questions, contact <a href={'mailto:' + email}>{email}</a>.</p>
         </details>
       </footer>
     </>
